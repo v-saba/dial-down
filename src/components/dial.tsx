@@ -1,7 +1,7 @@
 "use client"
 
 import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { clamp01, type Phase } from "@/lib/countdown"
 
 const RADIUS = 34
@@ -18,6 +18,8 @@ type DialProps = {
   size?: "md" | "lg"
   tone?: Phase
   ref?: Ref<DialHandle>
+  onCopy?: () => void
+  copyLabel?: string
 }
 
 function TickMarks({ ticks, majorEvery }: { ticks: number; majorEvery: number }) {
@@ -56,6 +58,8 @@ export function Dial({
   size = "md",
   tone = "until",
   ref,
+  onCopy,
+  copyLabel = "Copy current countdown value to clipboard",
 }: DialProps) {
   const valueRef = useRef<HTMLSpanElement>(null)
   const arcRef = useRef<SVGCircleElement>(null)
@@ -164,6 +168,14 @@ export function Dial({
           {label}
         </span>
       </div>
+      {onCopy ? (
+        <button
+          type="button"
+          aria-label={copyLabel}
+          onClick={onCopy}
+          className="absolute inset-0 z-10 cursor-pointer rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        />
+      ) : null}
     </div>
   )
 }

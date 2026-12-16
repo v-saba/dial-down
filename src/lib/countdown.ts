@@ -40,7 +40,6 @@ export function clamp01(value: number): number {
   return value
 }
 
-/** Fractional part of a positive duration. Zero at each whole number. */
 /** Hour hand on a 12-hour face. `hoursGauge` is the fraction of a day. */
 export function hourHand(hoursGauge: number): number {
   if (!Number.isFinite(hoursGauge) || hoursGauge <= 0) return 0
@@ -48,6 +47,7 @@ export function hourHand(hoursGauge: number): number {
   return wrapped <= 0 ? 0 : wrapped
 }
 
+/** Fractional part of a positive duration. Zero at each whole number. */
 export function fractionPart(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 0
   const part = value - Math.floor(value)

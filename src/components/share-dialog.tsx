@@ -65,7 +65,8 @@ export function ShareDialog({
         <DialogHeader className="pr-8">
           <DialogTitle>Share this countdown</DialogTitle>
           <DialogDescription>
-            Choose how the dial is shown. The link opens that dial, and nothing on it can be changed.
+            Choose the default format the link opens with. Viewers can switch the format on the
+            shared page.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-2">

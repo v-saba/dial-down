@@ -228,3 +228,25 @@
     transition: opacity 180ms ease;
   }
 }
+
+
+.copy-popup {
+  animation: copy-popup-in 140ms ease-out;
+}
+
+@keyframes copy-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-popup {
+    animation: none;
+  }
+}

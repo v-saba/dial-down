@@ -80,7 +80,7 @@ export function subscribeSettings(callback: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
     if (event.key !== STORAGE_KEY) return
     snapshot = null
-    callback()
+    for (const listener of listeners) listener()
   }
   window.addEventListener("storage", onStorage)
   return () => {

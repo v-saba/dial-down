@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, type KeyboardEvent, type Ref } from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { MODES, type Mode } from "@/lib/countdown"
 

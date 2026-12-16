@@ -1,7 +1,7 @@
 "use client"
 
 import { useImperativeHandle, useLayoutEffect, useRef, type Ref } from "react"
-import { cn } from "cn"
+import { cn } from "@/lib/utils"
 import { clamp01, type Phase } from "@/lib/countdown"
 
 const OUTER_RADIUS = 44
@@ -62,7 +62,17 @@ function ClockTicks() {
   return <g>{marks}</g>
 }
 
-export function ClockFace({ tone = "until", ref }: { tone?: Phase; ref?: Ref<ClockHandle> }) {
+export function ClockFace({
+  tone = "until",
+  ref,
+  onCopy,
+  copyLabel = "Copy current countdown value to clipboard",
+}: {
+  tone?: Phase
+  ref?: Ref<ClockHandle>
+  onCopy?: () => void
+  copyLabel?: string
+}) {
   const daysRef = useRef<HTMLSpanElement>(null)
   const timeRef = useRef<HTMLSpanElement>(null)
   const arcRef = useRef<SVGCircleElement>(null)
@@ -197,6 +207,14 @@ export function ClockFace({ tone = "until", ref }: { tone?: Phase; ref?: Ref<Clo
         <circle cx="50" cy="50" r="1.7" className="fill-foreground" />
         <circle cx="50" cy="50" r="0.7" fill="currentColor" />
       </svg>
+      {onCopy ? (
+        <button
+          type="button"
+          aria-label={copyLabel}
+          onClick={onCopy}
+          className="absolute inset-0 z-10 cursor-pointer rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        />
+      ) : null}
       </div>
       <div className="mt-4 flex flex-col items-center">
         <span ref={daysRef} className="clock-days text-foreground">
