@@ -4,7 +4,7 @@ A round dial that counts down to a date you choose.
 
 Set when the countdown started and the moment it counts toward. The outer ring fills across that span. Shortcuts such as New Year set the start to the current minute and the moment to that shortcut. Changing the moment by hand leaves the start where you put it.
 
-Share asks which format to lock in: D · H · M · S, days, or hours. The link opens that dial on its own. The name, the dates, and the format cannot be edited there.
+Share asks which format the link should open with: D · H · M · S, days, or hours. The link opens that dial on its own. The name and dates cannot be edited there, but the viewer can switch the display format; the link's format is only the default.
 
 On this page, switch the display:
 
@@ -12,7 +12,7 @@ On this page, switch the display:
 - **Days** — days remaining as a decimal. The ring is the fractional part.
 - **Hours** — hours remaining as a decimal. The ring is the fractional part.
 
-After the moment passes, the dial counts up and shows how long ago it was. A sun and moon switch in the corner changes between the light and dark palettes. The name, both dates, the display, and the theme stay in this browser. A shared link carries its own copy of the countdown, so opening it does not change what is saved here.
+After the moment passes, the dial counts up and shows how long ago it was. Clicking or activating the dial copies its current value to the clipboard (decimal formats rounded to four places, trailing zeros removed). A sun and moon switch in the corner changes between the light and dark palettes. The name, both dates, the display, and the theme stay in this browser. A shared link carries its own copy of the countdown, so opening it does not change what is saved here.
 
 ## Run locally
 

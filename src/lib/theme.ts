@@ -39,7 +39,9 @@ export function subscribeTheme(callback: () => void) {
   const observer = new MutationObserver(callback)
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
   const onStorage = (event: StorageEvent) => {
-    if (event.key === THEME_KEY) callback()
+    if (event.key !== THEME_KEY) return
+    applyTheme(readTheme(), false)
+    callback()
   }
   window.addEventListener("storage", onStorage)
   return () => {

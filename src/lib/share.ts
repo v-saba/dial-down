@@ -1,5 +1,4 @@
-const MODES = ["units", "days", "hours"] as const
-type Mode = (typeof MODES)[number]
+import { MODES, type Mode } from "./countdown.ts"
 
 function isMode(value: string): value is Mode {
   return MODES.includes(value as Mode)
@@ -16,6 +15,8 @@ export type SharePayload = {
 }
 
 export type ShareRecord = Record<string, string | string[] | undefined>
+
+export type SharedCountdown = { ok: false } | ({ ok: true } & SharePayload)
 
 function first(value: string | string[] | undefined): string {
   if (Array.isArray(value)) return value[0] ?? ""
@@ -71,7 +72,7 @@ export function readShareParams(params: URLSearchParams): SharePayload | null {
     title: (params.get("name") ?? "").slice(0, 80),
     targetMs,
     anchorMs,
-    mode: mode as Mode,
+    mode,
   }
 }
 

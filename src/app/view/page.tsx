@@ -1,14 +1,12 @@
 import { Suspense } from "react"
-import { CountdownApp, type SharedCountdown } from "@/components/countdown-app"
-import { readShareRecord } from "@/lib/share"
+import { CountdownApp } from "@/components/countdown-app"
+import { GradientBar } from "@/components/gradient-bar"
+import { readShareRecord, type SharedCountdown } from "@/lib/share"
 
 function ViewShell() {
   return (
     <div className="flex flex-1 flex-col">
-      <div
-        aria-hidden="true"
-        className="h-0.5 w-full bg-[linear-gradient(90deg,#a39ef5,#5bbef9_48%,#94faf2)]"
-      />
+      <GradientBar />
     </div>
   )
 }
